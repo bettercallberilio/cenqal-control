@@ -17,9 +17,9 @@ async function request(payload){
 }
 function el(tag,text,parent){const x=document.createElement(tag);if(text!=null)x.textContent=text;if(parent)parent.appendChild(x);return x}
 function citation(row){
- const date=row.document_date?String(row.document_date).slice(0,10):"s. f.";
+ const date=row.document_kind==="teacher_pdf"?(row.publication_year||"s. f."):(row.document_date?String(row.document_date).slice(0,10):"s. f.");
  const auth=row.authors||"Autoría por verificar";
- return auth+" ("+date+"). "+row.title+". ["+(types[row.document_kind]||row.document_kind)+(row.version_label?"; versión "+row.version_label:"")+"]. CENQAL, Universidad Europea Miguel de Cervantes. Registro "+row.document_key+(row.course_id==null?". Curso sin asignar.":". Curso interno "+row.course_id+".")+(row.attribution_basis==="group_registry_verify_individual_authorship"?" Autoría colectiva registrada; comprobar contribuciones individuales.":"");
+ return auth+" ("+date+"). "+row.title+". ["+(types[row.document_kind]||row.document_kind)+(row.version_label?"; versión "+row.version_label:"")+"]. CENQAL, Universidad Europea Miguel de Cervantes. Registro "+row.document_key+(row.academic_year?". Curso "+row.academic_year+".":". Curso sin asignar.")+(row.attribution_basis==="group_registry_verify_individual_authorship"?" Autoría colectiva registrada; integrantes del equipo: "+(row.registered_team_members||"sin confirmar")+". No acredita coautoría individual.":"")+(row.document_kind==="teacher_pdf"&&row.source_reference?" Fuente: "+row.source_reference:"");
 }
 let loading=0;
 async function load(){
