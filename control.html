@@ -510,6 +510,7 @@ details.card>.detailBody{padding:0 16px 16px}
       <button data-view="management">🎓 Gestión docente</button>
       <a class="labExternal" href="./lab.html" target="_blank" rel="noopener noreferrer">⚗️ CENQAL LAB ↗</a>
       <button data-view="deliveries">📥 Entregas</button>
+      <button data-view="library">📚 Biblioteca privada</button>
       <button data-view="records">📁 Actas y evidencias</button>
       <button data-view="admin">⚙️ Administración</button>
     </nav>
@@ -1315,6 +1316,31 @@ details.card>.detailBody{padding:0 16px 16px}
       <div class="card"><div class="tablewrap"><table class="table"><thead><tr><th>Pos.</th><th>Código</th><th>Alumno</th><th>Pruebas aprob.</th><th>PP actuales</th><th>PP de referencia</th><th>Control</th><th>Og</th><th>Medallas</th><th>Nivel</th><th></th></tr></thead><tbody id="gameBody"></tbody></table></div></div>
     </section>
 
+    <section class="view" id="view-library">
+      <div class="viewHeader"><div><h2>📚 Biblioteca de Berilio · CENQAL</h2><p>Producción académica y PDF docentes. Catálogo privado para la profesora; no publica documentos ni modifica notas.</p></div></div>
+      <div class="card" style="margin-bottom:14px">
+        <h3>Incorporar un PDF a ZENCAL</h3>
+        <p class="subtle">Conserva el original, la autoría, la referencia y el texto recuperable. Comprueba los derechos de uso. Máximo 10 MB. Los escaneos sin texto quedan pendientes de OCR.</p>
+        <form id="libUploadForm" autocomplete="off">
+          <div class="field"><label for="libFile">PDF</label><input id="libFile" name="file" type="file" accept=".pdf,application/pdf" required></div>
+          <div class="field"><label for="libTitle">Título</label><input id="libTitle" name="title" maxlength="300" required></div>
+          <div class="field"><label for="libAuthors">Autoría (tal como consta en el documento)</label><input id="libAuthors" name="authors" maxlength="500" required></div>
+          <div class="grid two"><div class="field"><label for="libTopic">Tema</label><input id="libTopic" name="topic" maxlength="200"></div><div class="field"><label for="libYear">Año, si consta</label><input id="libYear" name="year" type="number" min="1400" max="2100"></div></div>
+          <div class="field"><label for="libRef">Referencia bibliográfica / procedencia / DOI</label><textarea id="libRef" name="reference" maxlength="2000" rows="2"></textarea></div>
+          <div class="actions"><button id="libExtract" class="btn" type="button">Extraer texto del PDF</button></div>
+          <div class="field"><label for="libText">Texto recuperable (puedes revisar o pegarlo)</label><textarea id="libText" name="extracted_text" maxlength="2000000" rows="5"></textarea></div>
+          <button id="libUpload" class="btn primary" type="submit">Guardar PDF en biblioteca privada</button>
+        </form>
+      </div>
+      <div class="card" style="margin-bottom:14px">
+        <h3>Buscar documentos</h3>
+        <div class="searchrow"><input id="libQuery" placeholder="Tema, título, autor, alimento…"><select id="libKind"><option value="">Todos los tipos</option><option value="portfolio">Porfolios</option><option value="weekly_challenge">Retos</option><option value="atlas">Gran Atlas</option><option value="contribution">Aportaciones</option><option value="teacher_pdf">PDF docentes</option></select><button id="libSearch" class="btn primary" type="button">Buscar</button></div>
+        <label><input type="checkbox" id="libAll" checked> Incluir todos los cursos y aportaciones históricas</label>
+      </div>
+      <div id="libStatus" class="note" role="status" aria-live="polite">Busca por título, autor o texto.</div>
+      <div id="libRows"></div>
+    </section>
+
     <section class="view" id="view-evidence">
       <div class="viewHeader">
         <div><h2>📁 Evidencias · inspección</h2><p>Archivo documental del curso: actas, expedientes e informes versionados con copia privada y huella SHA-256.</p></div>
@@ -1868,6 +1894,7 @@ function go(name){
   if(name==='learning')loadLearning();
   if(name==='play-control')loadPlayControl();
   if(name==='deliveries')loadDeliveries();
+  if(name==='library')window.cenqalLibrary?.load();
   if(name==='calendar')loadCalendar();
   if(name==='challenges')loadChallenges();
   if(name==='weekly-grade')loadWeeklyGrades();
@@ -11463,5 +11490,6 @@ boot();
   </script>
 
 <script src="./survey-control.js?v=2"></script>
+<script src="./private-library.js?v=1"></script>
 </body>
 </html>
